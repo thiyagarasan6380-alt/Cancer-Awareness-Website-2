@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KnowHPV — Understand HPV. Build Your Shield.</title>
+<meta name="description" content="A clear, human guide to HPV and cervical cancer — what it is, how to prevent it, and how vaccination and screening build your shield.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#122A24;
+    --paper:#F3F5F0;
+    --paper-warm:#EDEFE8;
+    --pine:#0E5C4A;
+    --pine-dark:#0A3E32;
+    --pine-deep:#082C24;
+    --coral:#E2536A;
+    --coral-dark:#C93E54;
+    --gold:#D9A441;
+    --mist:#DEE7E0;
+    --line: rgba(18,42,36,0.14);
+    --max: 1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    color:var(--pine-deep);
+    letter-spacing:-0.01em;
+  }
+  p{margin:0;}
+  a{color:inherit;}
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 32px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--coral-dark);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:18px; height:1px;
+    background:var(--coral-dark);
+    display:inline-block;
+  }
+  button{font-family:inherit; cursor:pointer;}
+  :focus-visible{outline:3px solid var(--gold); outline-offset:3px;}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(243,245,240,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-inner{
+    max-width:var(--max); margin:0 auto; padding:18px 32px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Fraunces', serif; font-weight:600; font-size:20px;
+    color:var(--pine-deep); text-decoration:none;
+  }
+  .logo-mark{
+    width:30px; height:30px; flex-shrink:0;
+  }
+  nav.main-nav{
+    display:flex; gap:34px; align-items:center;
+  }
+  nav.main-nav a{
+    text-decoration:none; font-size:14.5px; font-weight:500; color:var(--ink);
+    position:relative; padding:4px 0;
+  }
+  nav.main-nav a::after{
+    content:""; position:absolute; left:0; bottom:-2px; width:0; height:2px;
+    background:var(--coral); transition:width .25s ease;
+  }
+  nav.main-nav a:hover::after{width:100%;}
+  .header-cta{
+    background:var(--pine-deep); color:#fff !important;
+    padding:10px 20px; border-radius:100px; font-size:14px; font-weight:600;
+    text-decoration:none; white-space:nowrap;
+  }
+  .header-cta:hover{background:var(--coral-dark);}
+  .nav-toggle{
+    display:none; background:none; border:none; width:36px; height:30px;
+    position:relative;
+  }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    content:""; position:absolute; left:4px; right:4px; height:2px; background:var(--pine-deep);
+    transition:transform .25s ease, opacity .25s ease;
+  }
+  .nav-toggle span{top:14px;}
+  .nav-toggle span::before{top:-8px;}
+  .nav-toggle span::after{top:8px;}
+  .nav-toggle.open span{background:transparent;}
+  .nav-toggle.open span::before{transform:translateY(8px) rotate(45deg);}
+  .nav-toggle.open span::after{transform:translateY(-8px) rotate(-45deg);}
+
+  @media (max-width:880px){
+    nav.main-nav{
+      position:fixed; inset:66px 0 0 0; background:var(--paper);
+      flex-direction:column; align-items:flex-start; gap:0;
+      padding:10px 32px 32px; transform:translateY(-8px);
+      opacity:0; pointer-events:none; transition:opacity .25s ease, transform .25s ease;
+      border-top:1px solid var(--line);
+    }
+    nav.main-nav.open{opacity:1; pointer-events:auto; transform:translateY(0);}
+    nav.main-nav a{width:100%; padding:14px 0; border-bottom:1px solid var(--line); font-size:16px;}
+    nav.main-nav .header-cta{margin-top:16px; text-align:center;}
+    .nav-toggle{display:block;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:76px 0 60px;
+    overflow:hidden;
+  }
+  .hero .wrap{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(38px, 5vw, 60px);
+    line-height:1.04;
+    margin:18px 0 22px;
+  }
+  .hero h1 em{
+    font-style:italic; color:var(--coral-dark); font-weight:500;
+  }
+  .hero p.lede{
+    font-size:18px; color:#39504A; max-width:46ch; margin-bottom:32px;
+  }
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:30px;}
+  .btn{
+    padding:14px 26px; border-radius:100px; font-weight:600; font-size:15px;
+    text-decoration:none; border:1.5px solid transparent; display:inline-block;
+    transition:transform .18s ease, background .2s ease, border-color .2s ease;
+  }
+  .btn-primary{background:var(--coral); color:#fff;}
+  .btn-primary:hover{background:var(--coral-dark); transform:translateY(-2px);}
+  .btn-ghost{border-color:var(--pine-deep); color:var(--pine-deep);}
+  .btn-ghost:hover{background:var(--pine-deep); color:#fff; transform:translateY(-2px);}
+  .hero-note{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:#5C6F69;
+  }
+
+  /* Hero shield visual */
+  .hero-visual{position:relative; display:flex; justify-content:center;}
+  .hero-shield-svg{width:100%; max-width:400px; height:auto;}
+  .hero-ring{
+    fill:none; stroke-width:2; opacity:0;
+    stroke-dasharray:800; stroke-dashoffset:800;
+    animation:draw 1.4s ease forwards;
+  }
+  .hero-ring.r1{animation-delay:.1s;}
+  .hero-ring.r2{animation-delay:.35s;}
+  .hero-ring.r3{animation-delay:.6s;}
+  .hero-ring.r4{animation-delay:.85s;}
+  @keyframes draw{
+    to{opacity:1; stroke-dashoffset:0;}
+  }
+  .hero-float-badge{
+    position:absolute; background:#fff; border:1px solid var(--line);
+    border-radius:14px; padding:10px 14px; box-shadow:0 12px 30px rgba(10,40,32,0.1);
+    font-family:'IBM Plex Mono', monospace; font-size:12px;
+  }
+  .hero-float-badge b{display:block; font-family:'Fraunces', serif; font-size:20px; color:var(--pine); font-weight:600;}
+  .badge-a{top:6%; left:-4%;}
+  .badge-b{bottom:8%; right:-6%;}
+  @media (max-width:880px){
+    .hero .wrap{grid-template-columns:1fr; gap:36px;}
+    .hero{padding:44px 0 40px;}
+    .hero-visual{order:-1; max-width:280px; margin:0 auto;}
+    .badge-a, .badge-b{position:static; display:inline-block; margin:8px 6px 0 0;}
+  }
+
+  /* ---------- Stat band ---------- */
+  .stat-band{
+    background:var(--pine-deep); color:#F3F5F0; padding:44px 0;
+  }
+  .stat-grid{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:24px;
+  }
+  .stat-item b{
+    font-family:'Fraunces', serif; font-size:clamp(30px,3.4vw,42px); font-weight:600;
+    display:block; color:#fff;
+  }
+  .stat-item span{
+    font-size:13.5px; color:#B9CBC3; display:block; margin-top:6px; max-width:22ch;
+  }
+  @media (max-width:800px){
+    .stat-grid{grid-template-columns:repeat(2,1fr); row-gap:32px;}
+  }
+
+  /* ---------- Section shell ---------- */
+  section{padding:100px 0;}
+  .section-head{max-width:640px; margin-bottom:52px;}
+  .section-head h2{font-size:clamp(28px,3.4vw,40px); margin-top:14px; line-height:1.12;}
+  .section-head p{margin-top:16px; font-size:16.5px; color:#3E5750;}
+
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+
+  /* ---------- About / tabs ---------- */
+  .about-grid{display:grid; grid-template-columns:0.95fr 1.05fr; gap:60px; align-items:start;}
+  .about-copy p{color:#33473F; font-size:16px; margin-bottom:16px;}
+  .tab-panel-card{
+    background:#fff; border:1px solid var(--line); border-radius:22px; padding:34px;
+  }
+  .tab-buttons{display:flex; gap:10px; margin-bottom:24px; flex-wrap:wrap;}
+  .tab-btn{
+    background:var(--mist); border:none; padding:10px 18px; border-radius:100px;
+    font-size:13.5px; font-weight:600; color:var(--pine-deep);
+    transition:background .2s ease, color .2s ease;
+  }
+  .tab-btn.active{background:var(--pine-deep); color:#fff;}
+  .tab-content{display:none;}
+  .tab-content.active{display:block; animation:fadein .35s ease;}
+  @keyframes fadein{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+  .tab-content h4{font-size:19px; margin-bottom:10px;}
+  .tab-content p{color:#33473F; font-size:15px; margin-bottom:10px;}
+  .type-pill-row{display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;}
+  .type-pill{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; background:var(--paper-warm);
+    border:1px solid var(--line); padding:6px 12px; border-radius:8px; color:var(--pine-dark);
+  }
+  @media (max-width:880px){ .about-grid{grid-template-columns:1fr;} }
+
+  /* ---------- Shield (signature interactive) ---------- */
+  .shield-section{
+    background:var(--pine-deep); color:#EDEFE8; border-radius:34px; margin:0 24px;
+    padding:88px 0;
+  }
+  .shield-section .wrap{max-width:1180px;}
+  .shield-section .eyebrow{color:var(--gold);}
+  .shield-section .eyebrow::before{background:var(--gold);}
+  .shield-section h2{color:#fff;}
+  .shield-section .section-head p{color:#B9CBC3;}
+  .shield-layout{
+    display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center;
+  }
+  .shield-diagram{position:relative; display:flex; align-items:center; justify-content:center;}
+  .shield-svg{width:100%; max-width:380px; height:auto;}
+  .shield-ring-hit{cursor:pointer; fill:none; stroke-width:26; transition:stroke-width .2s ease, opacity .2s ease;}
+  .shield-ring-line{fill:none; stroke-width:2; opacity:.55; pointer-events:none;}
+  .shield-ring-hit:hover, .shield-ring-hit.active{stroke-width:30;}
+  .shield-center-label{font-family:'Fraunces',serif; font-size:15px; fill:#fff;}
+  .shield-legend{display:flex; flex-direction:column; gap:10px; margin-top:26px;}
+  .legend-row{display:flex; align-items:center; gap:10px; font-size:13px; color:#B9CBC3; font-family:'IBM Plex Mono', monospace;}
+  .legend-dot{width:10px; height:10px; border-radius:50%; flex-shrink:0;}
+  .shield-info-card{
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14);
+    border-radius:22px; padding:36px; min-height:260px;
+  }
+  .shield-info-card .layer-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase;
+    letter-spacing:.1em; color:var(--gold); margin-bottom:14px; display:block;
+  }
+  .shield-info-card h3{color:#fff; font-size:26px; margin-bottom:14px;}
+  .shield-info-card p{color:#D7E2DB; font-size:15.5px; line-height:1.7;}
+  @media (max-width:880px){
+    .shield-section{margin:0 12px; border-radius:24px; padding:60px 0;}
+    .shield-layout{grid-template-columns:1fr; gap:36px;}
+  }
+
+  /* ---------- Vaccine slider ---------- */
+  .vax-card{
+    background:#fff; border:1px solid var(--line); border-radius:26px; padding:48px;
+  }
+  .vax-top{display:flex; justify-content:space-between; align-items:baseline; gap:20px; margin-bottom:30px; flex-wrap:wrap;}
+  .vax-age-display{font-family:'Fraunces', serif; font-size:56px; color:var(--pine-deep); font-weight:600;}
+  .vax-age-display span{font-size:20px; font-family:'IBM Plex Mono',monospace; color:#5C6F69;}
+  input[type=range]{
+    width:100%; -webkit-appearance:none; appearance:none; height:6px;
+    background:var(--mist); border-radius:4px; outline:none; margin:18px 0 8px;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:24px; height:24px; border-radius:50%;
+    background:var(--coral); border:4px solid #fff; box-shadow:0 2px 10px rgba(0,0,0,.25); cursor:pointer;
+  }
+  input[type=range]::-moz-range-thumb{
+    width:24px; height:24px; border-radius:50%; background:var(--coral); border:4px solid #fff; cursor:pointer;
+  }
+  .range-scale{display:flex; justify-content:space-between; font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:#5C6F69; margin-bottom:30px;}
+  .vax-result{
+    background:var(--paper-warm); border-radius:16px; padding:26px 28px; display:grid;
+    grid-template-columns:1fr 1fr; gap:24px;
+  }
+  .vax-result h4{font-size:14px; text-transform:uppercase; letter-spacing:.06em; color:var(--pine); margin-bottom:8px; font-family:'IBM Plex Mono', monospace; font-weight:500;}
+  .vax-result p{font-size:15.5px; color:#33473F;}
+  @media (max-width:640px){
+    .vax-card{padding:30px 24px;}
+    .vax-result{grid-template-columns:1fr;}
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq-list{border-top:1px solid var(--line);}
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    width:100%; background:none; border:none; text-align:left; padding:26px 4px;
+    display:flex; justify-content:space-between; align-items:center; gap:20px;
+  }
+  .faq-q h4{font-family:'Fraunces', serif; font-weight:500; font-size:19px; color:var(--pine-deep);}
+  .faq-icon{
+    width:26px; height:26px; border-radius:50%; border:1.5px solid var(--pine-deep);
+    position:relative; flex-shrink:0; transition:transform .3s ease, background .3s ease;
+  }
+  .faq-icon::before, .faq-icon::after{
+    content:""; position:absolute; background:var(--pine-deep); top:50%; left:50%;
+    transform:translate(-50%,-50%); transition:transform .3s ease, opacity .3s ease;
+  }
+  .faq-icon::before{width:10px; height:1.6px;}
+  .faq-icon::after{width:1.6px; height:10px;}
+  .faq-item.open .faq-icon{background:var(--coral); border-color:var(--coral);}
+  .faq-item.open .faq-icon::before, .faq-item.open .faq-icon::after{background:#fff;}
+  .faq-item.open .faq-icon::after{opacity:0;}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .35s ease;}
+  .faq-a-inner{padding:0 4px 26px; color:#33473F; font-size:15.5px; max-width:70ch;}
+
+  /* ---------- CTA band ---------- */
+  .cta-band{
+    background:var(--coral); border-radius:30px; margin:0 24px; padding:70px 60px;
+    display:flex; justify-content:space-between; align-items:center; gap:30px; flex-wrap:wrap;
+    color:#fff;
+  }
+  .cta-band h2{color:#fff; font-size:clamp(26px,3vw,36px); max-width:520px;}
+  .cta-band .btn-primary{background:#fff; color:var(--coral-dark);}
+  .cta-band .btn-primary:hover{background:var(--pine-deep); color:#fff;}
+  @media (max-width:700px){ .cta-band{padding:44px 28px; margin:0 12px;} }
+
+  /* ---------- Footer ---------- */
+  footer{padding:70px 0 40px; color:#33473F;}
+  .footer-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:40px; margin-bottom:50px;}
+  .footer-brand{font-family:'Fraunces', serif; font-size:20px; font-weight:600; color:var(--pine-deep); margin-bottom:12px;}
+  .footer-grid p{font-size:14px; color:#5C6F69; max-width:32ch;}
+  .footer-col h5{font-family:'IBM Plex Mono',monospace; font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--pine); margin-bottom:14px;}
+  .footer-col a{display:block; font-size:14.5px; text-decoration:none; color:#33473F; margin-bottom:10px;}
+  .footer-col a:hover{color:var(--coral-dark);}
+  .footer-bottom{border-top:1px solid var(--line); padding-top:26px; font-size:12.5px; color:#5C6F69; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap;}
+  .disclaimer{font-size:12px; color:#7A8B85; max-width:760px; line-height:1.6; margin-top:18px;}
+  @media (max-width:880px){ .footer-grid{grid-template-columns:1fr 1fr;} }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="logo">
+      <svg class="logo-mark" viewBox="0 0 30 30" fill="none">
+        <path d="M15 2 L27 7 V15 C27 22 21.5 27 15 28.5 C8.5 27 3 22 3 15 V7 Z" fill="#0E5C4A"/>
+        <path d="M15 6 L23 9.5 V15 C23 20 19.4 23.6 15 24.8 C10.6 23.6 7 20 7 15 V9.5 Z" fill="#F3F5F0"/>
+        <path d="M11 15 L14 18 L20 11.5" stroke="#E2536A" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      KnowHPV
+    </a>
+    <nav class="main-nav" id="mainNav">
+      <a href="#about">About HPV</a>
+      <a href="#shield">Your Shield</a>
+      <a href="#vaccine">Vaccination</a>
+      <a href="#faq">FAQs</a>
+      <a href="#cta" class="header-cta">Find a Screening Centre</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <div class="eyebrow">Cervical cancer &amp; HPV awareness</div>
+        <h1>Almost every cervical cancer starts with one virus. <em>Know it, and you can stop it.</em></h1>
+        <p class="lede">HPV is common, quiet, and usually harmless on its own — but left unchecked, it's the leading cause of cervical cancer. Understanding how it works is the first layer of protection.</p>
+        <div class="hero-actions">
+          <a href="#shield" class="btn btn-primary">Build your shield</a>
+          <a href="#vaccine" class="btn btn-ghost">Check the vaccine schedule</a>
+        </div>
+        <p class="hero-note">Educational content — always confirm with a licensed healthcare provider.</p>
+      </div>
+      <div class="hero-visual">
+        <svg class="hero-shield-svg" viewBox="0 0 300 300" fill="none">
+          <circle class="hero-ring r1" cx="150" cy="150" r="120" stroke="#0E5C4A"/>
+          <circle class="hero-ring r2" cx="150" cy="150" r="92" stroke="#E2536A"/>
+          <circle class="hero-ring r3" cx="150" cy="150" r="64" stroke="#D9A441"/>
+          <circle class="hero-ring r4" cx="150" cy="150" r="36" stroke="#0E5C4A"/>
+          <path d="M150 92 L182 106 V150 C182 174 168 192 150 199 C132 192 118 174 118 150 V106 Z" fill="#0E5C4A" opacity="0.9"/>
+          <path d="M136 150 L146 160 L166 137" stroke="#F3F5F0" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div class="hero-float-badge badge-a"><b>9–14</b>ideal vaccination age window</div>
+        <div class="hero-float-badge badge-b"><b>2nd</b>most common cancer in Indian women</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STAT BAND -->
+  <div class="stat-band">
+    <div class="wrap stat-grid">
+      <div class="stat-item"><b>200+</b><span>known HPV types circulating, only a subset carry high cancer risk</span></div>
+      <div class="stat-item"><b>~80%</b><span>of sexually active adults encounter HPV at some point in life</span></div>
+      <div class="stat-item"><b>90%</b><span>of HPV-related cancers are estimated to be preventable with vaccination</span></div>
+      <div class="stat-item"><b>1 test</b><span>a routine screening can catch changes years before cancer develops</span></div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">The basics</div>
+        <h2>What HPV actually is — and isn't.</h2>
+        <p>Human papillomavirus is the most common sexually transmitted infection worldwide. It's not rare, it's not shameful, and in most cases your body clears it without you ever knowing it was there.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>HPV spreads through close skin-to-skin contact, most often during sexual activity. It can affect the genital area, throat, and mouth — and because it rarely causes symptoms early on, it's easy to carry and pass on without realising it.</p>
+          <p>For most people, the immune system clears the infection within one to two years. Trouble starts when certain "high-risk" strains persist for years, allowing abnormal cell changes to build up — this is the slow pathway that can eventually lead to cervical and a handful of other cancers.</p>
+          <p>Not all HPV is created equal. That's the difference between the two tabs on the right — and why doctors treat them so differently.</p>
+        </div>
+        <div class="tab-panel-card reveal">
+          <div class="tab-buttons">
+            <button class="tab-btn active" data-tab="low">Low-risk types</button>
+            <button class="tab-btn" data-tab="high">High-risk types</button>
+          </div>
+          <div class="tab-content active" data-tab-content="low">
+            <h4>Nuisance, not cancer-causing</h4>
+            <p>Low-risk types are mainly responsible for genital warts — visible, treatable, and not linked to cancer. They're a signal to get checked, not a reason to panic.</p>
+            <div class="type-pill-row">
+              <span class="type-pill">HPV 6</span><span class="type-pill">HPV 11</span><span class="type-pill">HPV 40</span><span class="type-pill">HPV 42</span>
+            </div>
+          </div>
+          <div class="tab-content" data-tab-content="high">
+            <h4>Oncogenic — the ones to watch</h4>
+            <p>High-risk, or "oncogenic," types can trigger abnormal cell growth if the infection persists for years. HPV 16 and 18 alone are behind the majority of HPV-linked cervical cancers.</p>
+            <div class="type-pill-row">
+              <span class="type-pill">HPV 16</span><span class="type-pill">HPV 18</span><span class="type-pill">HPV 31</span><span class="type-pill">HPV 33</span><span class="type-pill">HPV 45</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SHIELD -->
+  <section id="shield" class="shield-section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">The signature</div>
+        <h2>Your shield has four layers. Tap each one.</h2>
+        <p>No single layer does it all — awareness, vaccination, screening, and early treatment work together, each one catching what the last one might miss.</p>
+      </div>
+      <div class="shield-layout">
+        <div class="shield-diagram reveal">
+          <svg class="shield-svg" viewBox="0 0 340 340">
+            <circle class="shield-ring-line" cx="170" cy="170" r="150" stroke="#7A8B85"/>
+            <circle class="shield-ring-line" cx="170" cy="170" r="112" stroke="#7A8B85"/>
+            <circle class="shield-ring-line" cx="170" cy="170" r="74" stroke="#7A8B85"/>
+            <circle class="shield-ring-line" cx="170" cy="170" r="36" stroke="#7A8B85"/>
+            <circle class="shield-ring-hit active" data-layer="know" cx="170" cy="170" r="150" stroke="#D9A441"/>
+            <circle class="shield-ring-hit" data-layer="vaccinate" cx="170" cy="170" r="112" stroke="#E2536A"/>
+            <circle class="shield-ring-hit" data-layer="screen" cx="170" cy="170" r="74" stroke="#4C9C86"/>
+            <circle class="shield-ring-hit" data-layer="treat" cx="170" cy="170" r="36" stroke="#EDEFE8"/>
+            <text class="shield-center-label" x="170" y="175" text-anchor="middle">shield</text>
+          </svg>
+        </div>
+        <div>
+          <div class="shield-info-card reveal" id="shieldInfoCard">
+            <span class="layer-tag" id="shieldTag">Layer 01 · Know</span>
+            <h3 id="shieldTitle">Awareness</h3>
+            <p id="shieldBody">Understanding how HPV spreads and what it can lead to is what gets people to vaccinate on time and never skip a screening. Most delays in care start with simply not knowing.</p>
+          </div>
+          <div class="shield-legend">
+            <div class="legend-row"><span class="legend-dot" style="background:#D9A441"></span> Outer ring — Know: education closes the gap between risk and action</div>
+            <div class="legend-row"><span class="legend-dot" style="background:#E2536A"></span> Vaccinate: the strongest single layer, most effective before exposure</div>
+            <div class="legend-row"><span class="legend-dot" style="background:#4C9C86"></span> Screen: catches cell changes years before they become cancer</div>
+            <div class="legend-row"><span class="legend-dot" style="background:#EDEFE8"></span> Treat: early-stage changes are highly treatable</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VACCINE -->
+  <section id="vaccine">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Vaccination window</div>
+        <h2>Drag the slider to your age. See the guidance change.</h2>
+        <p>Vaccination works best before exposure to HPV, which is why the recommended dose schedule shifts as you get older.</p>
+      </div>
+      <div class="vax-card reveal">
+        <div class="vax-top">
+          <div>
+            <div class="eyebrow" style="margin-bottom:8px;">Age selector</div>
+            <div class="vax-age-display" id="ageDisplay">12 <span>years old</span></div>
+          </div>
+        </div>
+        <input type="range" min="9" max="45" value="12" id="ageSlider" aria-label="Select age">
+        <div class="range-scale"><span>9</span><span>15</span><span>26</span><span>35</span><span>45</span></div>
+        <div class="vax-result">
+          <div>
+            <h4>Dose schedule</h4>
+            <p id="doseText">Two doses, spaced 6 months apart. Starting early — before likely exposure — gives the strongest immune response.</p>
+          </div>
+          <div>
+            <h4>What this means</h4>
+            <p id="meaningText">This is inside the ideal window recommended by most national immunisation guidelines. Talk to a pediatrician about starting the series now.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Straight answers</div>
+        <h2>Questions people ask quietly.</h2>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item open">
+          <button class="faq-q" aria-expanded="true">
+            <h4>Does having HPV mean I'll get cancer?</h4>
+            <span class="faq-icon"></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">No. Most HPV infections clear on their own within one to two years without causing any problems. Cancer risk comes from a small number of high-risk strains that persist for years — which is exactly why regular screening matters, even after vaccination.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <h4>I'm past my teens — is the vaccine still worth it?</h4>
+            <span class="faq-icon"></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Yes, in many cases. Guidelines generally support vaccination up to age 26, and some clinicians extend it to age 45 for people who could still benefit. It's less effective if you've already been exposed to the specific strains covered, but it can still offer protection against types you haven't encountered. A doctor can advise on your specific situation.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <h4>Can men get HPV-related cancers too?</h4>
+            <span class="faq-icon"></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">Yes. HPV can cause cancers of the throat, anus, and penis in men, and men also play a role in transmission. That's why vaccination is recommended for boys and girls alike, not just women.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <h4>What does an HPV or Pap screening actually involve?</h4>
+            <span class="faq-icon"></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">A quick, routine sample is taken from the cervix during a short clinic visit. A Pap test looks for abnormal cells, while an HPV test checks for the virus itself. Neither should take more than a few minutes, and both are far less invasive than most people expect.</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">
+            <h4>Is the vaccine safe?</h4>
+            <span class="faq-icon"></span>
+          </button>
+          <div class="faq-a"><div class="faq-a-inner">The HPV vaccine has been used worldwide for close to two decades and is considered safe and well tolerated by major health authorities. Most side effects are mild and temporary — soreness at the injection site, or occasionally a low fever — similar to other routine vaccines.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta" style="padding-top:0;">
+    <div class="cta-band reveal">
+      <h2>You don't have to figure this out alone. Talk to someone qualified.</h2>
+      <a href="#top" class="btn btn-primary">Find a screening centre near you</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">KnowHPV</div>
+        <p>An awareness resource on HPV and cervical cancer prevention — built to inform, not diagnose.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Learn</h5>
+        <a href="#about">About HPV</a>
+        <a href="#shield">The Shield</a>
+        <a href="#vaccine">Vaccination</a>
+        <a href="#faq">FAQs</a>
+      </div>
+      <div class="footer-col">
+        <h5>Take action</h5>
+        <a href="#cta">Find a clinic</a>
+        <a href="#vaccine">Check the age window</a>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <a href="#faq">Common questions</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 KnowHPV. Made for awareness, not diagnosis.</span>
+      <span>Built with HTML, CSS &amp; JavaScript.</span>
+    </div>
+    <p class="disclaimer">This site is for general educational purposes only and does not constitute medical advice. HPV — Human Papillomavirus. Always consult a qualified healthcare provider for guidance on vaccination, screening, or treatment decisions specific to you.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', () => {
+    const open = mainNav.classList.toggle('open');
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
+  });
+  mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    mainNav.classList.remove('open');
+    navToggle.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Tabs (About section)
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.tab;
+      btn.parentElement.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const card = btn.closest('.tab-panel-card');
+      card.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      card.querySelector('[data-tab-content="' + key + '"]').classList.add('active');
+    });
+  });
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    if (item.classList.contains('open')) { a.style.maxHeight = a.scrollHeight + 'px'; }
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(other => {
+        if (other !== item) {
+          other.classList.remove('open');
+          other.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+          other.querySelector('.faq-a').style.maxHeight = null;
+        }
+      });
+      item.classList.toggle('open', !isOpen);
+      q.setAttribute('aria-expanded', String(!isOpen));
+      a.style.maxHeight = !isOpen ? a.scrollHeight + 'px' : null;
+    });
+  });
+  window.addEventListener('resize', () => {
+    document.querySelectorAll('.faq-item.open .faq-a').forEach(a => { a.style.maxHeight = a.scrollHeight + 'px'; });
+  });
+
+  // Shield interactive rings
+  const layerData = {
+    know: { tag: 'Layer 01 · Know', title: 'Awareness', body: "Understanding how HPV spreads and what it can lead to is what gets people to vaccinate on time and never skip a screening. Most delays in care start with simply not knowing." },
+    vaccinate: { tag: 'Layer 02 · Vaccinate', title: 'Vaccination', body: "The single strongest layer. Given before exposure — ideally between ages 9 and 14 — it can prevent the majority of HPV-related cancers before the virus ever gets a foothold." },
+    screen: { tag: 'Layer 03 · Screen', title: 'Regular screening', body: "Pap tests and HPV tests catch abnormal cell changes years before they could develop into cancer. Vaccinated or not, routine screening from your mid-20s onward remains essential." },
+    treat: { tag: 'Layer 04 · Treat', title: 'Early treatment', body: "Cell changes caught early are highly treatable — often with simple, outpatient procedures. This layer is the safety net for anything the first three didn't catch in time." }
+  };
+  const rings = document.querySelectorAll('.shield-ring-hit');
+  const tagEl = document.getElementById('shieldTag');
+  const titleEl = document.getElementById('shieldTitle');
+  const bodyEl = document.getElementById('shieldBody');
+  rings.forEach(ring => {
+    ring.addEventListener('click', () => {
+      rings.forEach(r => r.classList.remove('active'));
+      ring.classList.add('active');
+      const d = layerData[ring.dataset.layer];
+      tagEl.textContent = d.tag;
+      titleEl.textContent = d.title;
+      bodyEl.textContent = d.body;
+    });
+  });
+
+  // Vaccine age slider
+  const slider = document.getElementById('ageSlider');
+  const ageDisplay = document.getElementById('ageDisplay');
+  const doseText = document.getElementById('doseText');
+  const meaningText = document.getElementById('meaningText');
+  function updateSlider(){
+    const age = parseInt(slider.value, 10);
+    ageDisplay.innerHTML = age + ' <span>years old</span>';
+    if (age <= 14) {
+      doseText.textContent = "Two doses, spaced 6 months apart. Starting early — before likely exposure — gives the strongest immune response.";
+      meaningText.textContent = "This is inside the ideal window recommended by most national immunisation guidelines. Talk to a pediatrician about starting the series now.";
+    } else if (age <= 26) {
+      doseText.textContent = "Three doses over a 6-month period (0, 2, and 6 months). Still highly recommended if the series hasn't started yet.";
+      meaningText.textContent = "You're within the standard catch-up window. Vaccination can still offer meaningful protection — speak with a doctor about eligibility.";
+    } else {
+      doseText.textContent = "Three doses over a 6-month period, decided case-by-case with a healthcare provider.";
+      meaningText.textContent = "Some clinicians recommend vaccination up to age 45 based on individual risk factors. Discuss whether it makes sense for your situation.";
+    }
+  }
+  slider.addEventListener('input', updateSlider);
+  updateSlider();
+})();
+</script>
+
+</body>
+</html>
